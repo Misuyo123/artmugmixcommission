@@ -153,7 +153,8 @@
 <label>1인당 트랙 수<input id="c-track" min="1" type="number" value="4"/></label>
 <label id="c-timebox">곡 길이<span><input id="c-min" min="0" type="number" value="4"/> 분 <input id="c-sec" max="59" min="0" type="number" value="30"/> 초</span></label>
 <label>빠른 마감<select id="c-fast"></select></label>
-<label><span><input id="c-har" type="checkbox"/> 인공 화음</span></label>
+<label>인공 화음 인원<span><input id="c-har" type="number" min="0" step="1" value="0"/> 명</span></label>
+<p id="c-har-info" style="margin:4px;font-size:13px;color:#60798E;text-align:right;"></p>
 <p aria-live="polite" id="c-total"></p>
 <p>효과음 작업비는 원곡 확인 후 별도로 안내드려요. 최종 금액은 상담 후 확정됩니다.</p></details>
 </div><div class="box" id="request">
@@ -350,7 +351,12 @@ function calc() {
     const sec = +$('c-min').value * 60 + +$('c-sec').value;
     sum += Math.ceil(Math.max(0, sec - 270) / 30) * FEES.length;
   }
-  if ($('c-har').checked) sum += (short ? FEES.shortHarmony : FEES.harmony) * people;
+  const harPrice = short ? FEES.shortHarmony : FEES.harmony;
+  const har = Math.min(people, Math.max(0, Math.floor(+$('c-har').value) || 0));
+  $('c-har').max = people;
+  if (+$('c-har').value > people) $('c-har').value = people;
+  $('c-har-info').textContent = '1명당 +' + harPrice.toLocaleString('ko-KR') + '원 (화음이 없으면 0명)';
+  sum += harPrice * har;
   
   sum += +$('c-fast').value;
   $('c-total').textContent = '예상 금액: ' + sum.toLocaleString('ko-KR') + '원';
