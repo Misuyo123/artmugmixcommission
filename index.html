@@ -13,7 +13,7 @@
 <!-- MAIN MENU -->
 <header class="top">
 <p class="top-title">MANAKA MIX COMMISSION</p>
-<p class="top-sub">VOCAL EDIT · MIXING · MASTERING</p>
+<p class="top-sub">보컬 에딧, 믹싱, 마스터링</p>
 <div class="menu"><button data-open="home" type="button">소개</button><button data-open="portfolio" type="button">PORTFOLIO</button><button data-open="guide" type="button">GUIDE</button><button data-open="price" type="button">PRICE</button><button data-open="request" type="button">REQUEST</button></div>
 </header>
 <!-- RENEWAL EVENT BANNER -->
@@ -29,7 +29,8 @@
 <p style="margin:0 0 16px;padding:10px 12px;background:#FFF7E6;border:1px solid #F0D59A;border-radius:8px;color:#7A5A12;font-size:14px;word-break:keep-all;">🔊 녹음본과 믹싱본은 음량 차이가 클 수 있어요.<br>재생하기 전에 볼륨을 낮춰 주세요.</p>
 <div id="compare"></div>
 </div>
-<div class="box" style="background:#EEF7FD;border:1px solid #E2F0FA;border-radius:12px;padding:24px;margin:0 auto 20px;max-width:1200px;box-sizing:border-box;"><p id="t-note">
+<div class="box" style="background:#EEF7FD;border:1px solid #E2F0FA;border-radius:12px;padding:24px;margin:0 auto 20px;max-width:1200px;box-sizing:border-box;"><div id="event" hidden><strong></strong><p></p></div>
+<p id="t-note">
 <b>
       현재 작업 일정이 27일까지 예정되어 있습니다.
       <br/>
@@ -120,9 +121,9 @@
 <!-- COMMISSION GUIDE -->
 <div class="box" id="price"><h3>PRICE</h3>
 <!-- 가격·할인가·추가 금액은 content.js에서 고치세요 -->
-<div class="pc main"><p class="nm">ALL</p><p>보컬 에딧 + 믹스 + 마스터링</p><p class="per">1인당</p><p class="won">45,000 WON</p><p>1인당 기본 4 Tracks · 예상 1 ~ 10일</p></div>
+<div class="pc main"><p class="nm">ALL in</p><p>보컬 에딧 + 믹스 + 마스터링</p><p class="per">1인당</p><p class="won">45,000 WON</p><p>1인당 기본 4 Tracks · 예상 1 ~ 10일</p></div>
 <div class="pr">
-<div class="pc"><p class="nm">MIX · Mastering</p><p>보컬과 MR 밸런스, 음향 효과</p><p class="per">1인당</p><p class="won">25,000 WON</p><p>1인당 기본 4 Tracks · 예상 1 ~ 7일</p></div>
+<div class="pc"><p class="nm">Mix · Mastering</p><p>보컬과 MR 밸런스, 음향 효과</p><p class="per">1인당</p><p class="won">25,000 WON</p><p>1인당 기본 4 Tracks · 예상 1 ~ 7일</p></div>
 <div class="pc"><p class="nm">Vocal Edit</p><p>음정·박자 보정, 노이즈 정리</p><p class="per">1인당</p><p class="won">25,000 WON</p><p>1인당 기본 4 Tracks · 예상 1 ~ 7일</p></div>
 </div>
 <h4>쇼츠 · 1절 (에딧 + 믹스 + 마스터링 포함)</h4>
@@ -146,7 +147,7 @@
 </div>
 <details class="calc"><summary>예상 견적 계산하기</summary>
 <label>작업 종류<select id="c-type">
-<option value="45000">올인원</option><option value="25000">믹스 · 마스터링</option><option value="25000">보컬 에딧</option>
+<option value="45000">ALL in</option><option value="25000">Mix · Mastering</option><option value="25000">Vocal Edit</option>
 <option data-short="1" value="10000">후렴</option><option data-short="1" value="20000">1절</option></select></label>
 <label>인원<input id="c-people" min="1" type="number" value="1"/></label>
 <label>1인당 트랙 수<input id="c-track" min="1" type="number" value="4"/></label>
@@ -173,7 +174,7 @@
      <br/>
      06. 보컬 녹음 파일 및 MR
      <br/>
-     07. 키 변경 여부 (원키 / 변경 키)
+     07. 키 변경 여부
      <br/>
      08. 요청 사항 및 참고 자료
      <br/>
@@ -209,9 +210,17 @@
    /* 기본: PC 3열 */    .portfolio-card { width:31.5% !important; }    /* 태블릿: 2열 */    @media screen and (max-width: 900px) {      .portfolio-card { width:48% !important; margin-right:1% !important; }    }    /* 휴대폰: 1열 */    @media screen and (max-width: 600px) {      .portfolio-card { width:100% !important; margin-right:0 !important; }    }
   </style>
 <!-- ===== 영상 목록: 여기서 추가/삭제 ===== -->
-<script src="content.js"></script><script>
+<script src="content.js"></script><script>document.write('<script src="event.js?t=' + Date.now() + '"><\/script>');</script><script>
 document.getElementById('t-intro').textContent = INTRO;
 document.getElementById('t-note').textContent = SCHEDULE;
+// event.js가 있으면 공지와 할인가를 적용
+if (typeof EVENT !== 'undefined') {
+  const box = document.getElementById('event');
+  box.querySelector('strong').textContent = EVENT.title;
+  box.querySelector('p').textContent = EVENT.text;
+  box.hidden = false;
+  Object.assign(SALE, EVENT.sale);
+}
 const won = n => n.toLocaleString('ko-KR');
 const keys = Object.keys(PRICES);
 const list = keys.map(k => SALE[k] || PRICES[k]);
@@ -517,5 +526,10 @@ COMPARE.forEach(song => {
   });
 });
 </script>
+<style>
+#event { margin:0 0 16px; padding:16px 12px; background:#294B68; color:#fff; border-radius:10px; word-break:keep-all; }
+#event strong { font-size:19px; }
+#event p { margin:8px 0 0; white-space:pre-line; line-height:1.7; }
+</style>
 </body>
 </html>
