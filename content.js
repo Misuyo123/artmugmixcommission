@@ -40,8 +40,8 @@ const FEES = {
 
 // 3-3) 믹스 전후 비교: 한 줄이 한 곡이에요. 줄을 복사하면 곡이 추가돼요.
 const COMPARE = [
-  {"title": "노래 제목 1", "before": "before.mp3",  "after": "after.mp3"},
-  {"title": "노래 제목 2", "before": "before2.mp3", "after": "after2.mp3"},
+  {"title": "Higma - SKYLINE Cover by Manaka", "before": "before.mp3",  "after": "after.mp3"},
+  {"title": "Neru & z'5 - The Disease Called Love Cover by MANAKA", "before": "before2.mp3", "after": "after2.mp3"},
   // {"title": "노래 제목 3", "before": "before3.mp3", "after": "after3.mp3"},
 ];
 // 아트머그에 코드를 붙여넣는 방식이면 "https://아이디.github.io/저장소이름/" 을 적으세요.
