@@ -57,6 +57,8 @@ const PORTFOLIO = [
   {"category": "shorts", "video": "https://youtu.be/J7dpS3cY5Ug", "name": "모하 Moha - Pioneer", "work": "Vocal Edit & Vocal Mixing & Mastering"},
   {"category": "shorts", "video": "https://youtu.be/lDYEZsPsjCE", "name": "Mill - 로스트원의 호곡", "work": "Vocal Edit & Vocal Mixing & Mastering"},
   {"category": "shorts", "video": "https://youtu.be/dNHSMB62OwQ", "name": "MANAKA - 병명은 사랑이었다", "work": "Vocal Edit & Vocal Mixing & Mastering"},
+  {"category": "shorts", "video": "https://youtu.be/jpeRDhefBrE", "name": "MANAKA - AIYOU", "work": "Vocal Edit & Vocal Mixing & Mastering"},
+  {"category": "shorts", "video": "https://www.youtube.com/shorts/JjasxqS9zeY", "name": "MANAKA - Culture", "work": "Vocal Edit & Vocal Mixing & Mastering"},
 
   // ───── SOLO ─────
   {"category": "solo", "video": "https://youtu.be/GlzaPFcin9o", "name": "유스 Youth - 취한줄을 모르고", "work": "Vocal Edit & Mixing & Mastering"},
@@ -65,6 +67,8 @@ const PORTFOLIO = [
   {"category": "solo", "video": "https://youtu.be/LIWMQscXz5Q", "name": "란타나 - 17살의 노래", "work": "Vocal Edit & Mixing & Mastering"},
   {"category": "solo", "video": "https://youtu.be/zfUix4YkLMM", "name": "I2NU - CHAINSAW BLOOD", "work": "Vocal Edit & Mixing & Mastering"},
   {"category": "solo", "video": "https://youtu.be/D3CRt9gnXcc", "name": "K_Merald - Kiss Kiss Kiss", "work": "Vocal Edit & Mixing & Mastering"},
+  {"category": "solo", "video": "https://youtu.be/krP99_SZfdU", "name": "MANAKA - 창천의 스누즈", "work": "Vocal Edit & Mixing & Mastering"},
+
 
   // ───── DUET ─────
   {"category": "duet", "video": "https://youtu.be/ybgejBeUUqE", "name": "MANAKA x 134340 - 하늘 노래", "work": "Vocal Edit & Mixing & Mastering"},
