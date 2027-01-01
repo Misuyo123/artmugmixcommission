@@ -52,6 +52,7 @@ const AUDIO_BASE = "";
 const PORTFOLIO = [
   // ───── EDIT ─────
   {"category": "edit", "video": "https://youtu.be/Cm5CUihFdw8", "name": "Saya - Karasu", "work": "Vocal Edit"},
+  {"category": "edit", "video": "https://youtu.be/vXE74Nj3HgI", "name": "Saya - Brain rot", "work": "Vocal Edit"},
 
   // ───── SHORTS ─────
   {"category": "shorts", "video": "https://youtu.be/J7dpS3cY5Ug", "name": "모하 Moha - Pioneer", "work": "Vocal Edit & Vocal Mixing & Mastering"},
